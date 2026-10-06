@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Gym membership management system/Gym membership management system.csproj" />
+  <Project Path="Teretana.Data/Teretana.Data.csproj" Id="29b84dd1-6d20-42dc-bc84-199fd9ee69ad" />
+  <Project Path="Teretana.Domain1/Teretana.Domain.csproj" Id="c4040091-d274-4239-b05d-66ce31158ce4" />
+</Solution>
