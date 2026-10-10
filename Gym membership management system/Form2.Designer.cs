@@ -40,10 +40,6 @@
             TxtBoxJmbg = new TextBox();
             TxtBoxEmail = new TextBox();
             TxtBoxTelefon = new TextBox();
-            DtpDU = new DateTimePicker();
-            LblDatumUcla = new Label();
-            LblIstekClan = new Label();
-            DtpIstekClan = new DateTimePicker();
             BtnDodajKorisnika = new Button();
             PbIconNazad = new PictureBox();
             CBPaketTreninga = new ComboBox();
@@ -150,50 +146,10 @@
             TxtBoxTelefon.Size = new Size(197, 36);
             TxtBoxTelefon.TabIndex = 12;
             // 
-            // DtpDU
-            // 
-            DtpDU.CustomFormat = "dd/MM/yyyy";
-            DtpDU.Font = new Font("Segoe UI", 16F);
-            DtpDU.Format = DateTimePickerFormat.Custom;
-            DtpDU.Location = new Point(826, 160);
-            DtpDU.Name = "DtpDU";
-            DtpDU.Size = new Size(151, 36);
-            DtpDU.TabIndex = 14;
-            // 
-            // LblDatumUcla
-            // 
-            LblDatumUcla.AutoSize = true;
-            LblDatumUcla.Font = new Font("Arial Rounded MT Bold", 18F);
-            LblDatumUcla.Location = new Point(597, 166);
-            LblDatumUcla.Name = "LblDatumUcla";
-            LblDatumUcla.Size = new Size(213, 28);
-            LblDatumUcla.TabIndex = 16;
-            LblDatumUcla.Text = "Datum Učlanjenja";
-            // 
-            // LblIstekClan
-            // 
-            LblIstekClan.AutoSize = true;
-            LblIstekClan.Font = new Font("Arial Rounded MT Bold", 18F);
-            LblIstekClan.Location = new Point(597, 225);
-            LblIstekClan.Name = "LblIstekClan";
-            LblIstekClan.Size = new Size(186, 28);
-            LblIstekClan.TabIndex = 17;
-            LblIstekClan.Text = "Istek Članarine";
-            // 
-            // DtpIstekClan
-            // 
-            DtpIstekClan.CustomFormat = "dd/MM/yyyy";
-            DtpIstekClan.Font = new Font("Segoe UI", 16F);
-            DtpIstekClan.Format = DateTimePickerFormat.Custom;
-            DtpIstekClan.Location = new Point(826, 217);
-            DtpIstekClan.Name = "DtpIstekClan";
-            DtpIstekClan.Size = new Size(151, 36);
-            DtpIstekClan.TabIndex = 18;
-            // 
             // BtnDodajKorisnika
             // 
             BtnDodajKorisnika.Font = new Font("Arial Rounded MT Bold", 18F);
-            BtnDodajKorisnika.Location = new Point(721, 400);
+            BtnDodajKorisnika.Location = new Point(744, 300);
             BtnDodajKorisnika.Name = "BtnDodajKorisnika";
             BtnDodajKorisnika.Size = new Size(206, 92);
             BtnDodajKorisnika.TabIndex = 19;
@@ -218,7 +174,7 @@
             CBPaketTreninga.DropDownStyle = ComboBoxStyle.DropDownList;
             CBPaketTreninga.Font = new Font("Arial Rounded MT Bold", 16F);
             CBPaketTreninga.FormattingEnabled = true;
-            CBPaketTreninga.Location = new Point(826, 277);
+            CBPaketTreninga.Location = new Point(825, 162);
             CBPaketTreninga.Name = "CBPaketTreninga";
             CBPaketTreninga.Size = new Size(151, 32);
             CBPaketTreninga.TabIndex = 23;
@@ -227,7 +183,7 @@
             // 
             LblPaketTreninga.AutoSize = true;
             LblPaketTreninga.Font = new Font("Arial Rounded MT Bold", 18F);
-            LblPaketTreninga.Location = new Point(597, 281);
+            LblPaketTreninga.Location = new Point(596, 166);
             LblPaketTreninga.Name = "LblPaketTreninga";
             LblPaketTreninga.Size = new Size(188, 28);
             LblPaketTreninga.TabIndex = 24;
@@ -242,10 +198,6 @@
             Controls.Add(CBPaketTreninga);
             Controls.Add(PbIconNazad);
             Controls.Add(BtnDodajKorisnika);
-            Controls.Add(DtpIstekClan);
-            Controls.Add(LblIstekClan);
-            Controls.Add(LblDatumUcla);
-            Controls.Add(DtpDU);
             Controls.Add(TxtBoxTelefon);
             Controls.Add(TxtBoxEmail);
             Controls.Add(TxtBoxJmbg);
@@ -278,10 +230,6 @@
         private TextBox TxtBoxJmbg;
         private TextBox TxtBoxEmail;
         private TextBox TxtBoxTelefon;
-        private DateTimePicker DtpDU;
-        private Label LblDatumUcla;
-        private Label LblIstekClan;
-        private DateTimePicker DtpIstekClan;
         private Button BtnDodajKorisnika;
         private PictureBox PbIconNazad;
         private ComboBox CBPaketTreninga;

@@ -5,6 +5,8 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using Teretana.Domain;
+using Teretana.Data;
 
 namespace Gym_membership_management_system
 {
@@ -30,12 +32,54 @@ namespace Gym_membership_management_system
         {
             if (string.IsNullOrEmpty(TxtBoxIme.Text) || string.IsNullOrEmpty(TxtBoxPrezime.Text)
                 || string.IsNullOrEmpty(TxtBoxJmbg.Text) || string.IsNullOrEmpty(TxtBoxEmail.Text)
-                || string.IsNullOrEmpty(TxtBoxTelefon.Text) || CBPaketTreninga ==null ) 
+                || string.IsNullOrEmpty(TxtBoxTelefon.Text) || CBPaketTreninga == null)
             {
 
-                MessageBox.Show("Moraju sva polja biti popunjena","Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
+                MessageBox.Show("Moraju sva polja biti popunjena", "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
+            PaketTreninga paket;
+            if (CBPaketTreninga.SelectedIndex == 0)
+            {
+                paket = PaketTreninga.JedanMesec;
+            }
+            else
+            {
+                paket = PaketTreninga.TriMeseca;
+            }
+            var danas = DateTime.Today;
+
+            var clan = new Clan
+            {
+                Ime = TxtBoxIme.Text.Trim(),
+                Prezime = TxtBoxPrezime.Text.Trim(),
+                Jmbg = TxtBoxJmbg.Text.Trim(),
+                Email = TxtBoxEmail.Text.Trim(),
+                BrojTelefona = TxtBoxTelefon.Text.Trim(),
+                PaketTreninga = paket,
+                StatusClanarine = StatusClanarine.Placena,
+                DatumUclanjenja = danas,
+                DatumIstekaClanarine = danas.AddMonths((int)paket)
+            };
+
+            try
+            {
+                using var db = new TeretanaDbContext();
+            }
+            catch 
+            {
+
+            }
+
+
+
         }
+        
     }
+   
 }
+     
+        
+
+        
+   

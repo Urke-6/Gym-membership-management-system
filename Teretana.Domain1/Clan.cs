@@ -1,7 +1,7 @@
 ﻿namespace Teretana.Domain
 {
     public enum PaketTreninga { JedanMesec = 1, TriMeseca = 3 }
-    public enum StatusClanarine { Neplacena, Placena }
+    public enum StatusClanarine { Istekla, Aktivna }
     public class Clan
     {
         

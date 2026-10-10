@@ -21,8 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Teretana.Data\Teretana.Data.csproj" />
-    <ProjectReference Include="..\Teretana.Domain1\Teretana.Domain.csproj" />
+	  <ProjectReference Include="..\Teretana.Data\Teretana.Data.csproj" />
   </ItemGroup>
 
   <ItemGroup>
