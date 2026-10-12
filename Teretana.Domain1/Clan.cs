@@ -1,4 +1,6 @@
-﻿namespace Teretana.Domain
+﻿using System.ComponentModel.DataAnnotations.Schema;
+
+namespace Teretana.Domain
 {
     public enum PaketTreninga { JedanMesec = 1, TriMeseca = 3 }
     public enum StatusClanarine { Istekla, Aktivna }
@@ -15,6 +17,8 @@
             public StatusClanarine StatusClanarine {  get; set; }
             public DateTime DatumUclanjenja { get; set; }
             public DateTime DatumIstekaClanarine { get; set; }
-        
+        [NotMapped]
+        public StatusClanarine Status_Clanarine => DatumIstekaClanarine.Date >= DateTime.Today ? StatusClanarine.Aktivna : StatusClanarine.Istekla;
+
     }
 }

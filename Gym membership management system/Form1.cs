@@ -7,13 +7,13 @@ namespace Gym_membership_management_system
         public FormGMS()
         {
             InitializeComponent();
+            PbAddUser.Cursor = Cursors.Hand;
             this.StartPosition = FormStartPosition.CenterScreen;
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
 
         }
-        private void FormGMS_Load(object sender, EventArgs e)
-        {
-            PbAddUser.Cursor = Cursors.Hand;
-        }
+
         private void PbAddUser_Click(object sender, EventArgs e)
         {
             FormDodajClana formDodajClana = new FormDodajClana();
@@ -22,5 +22,15 @@ namespace Gym_membership_management_system
 
             formDodajClana.Show();
         }
+
+        private void PbIconUserSreach_Click(object sender, EventArgs e)
+        {
+            Pregled_Clanova pregled_clanova = new Pregled_Clanova();
+            this.Hide();
+            pregled_clanova.FormClosed += (s, args) => this.Show();
+            pregled_clanova.Show();
+        }
+
+        
     }
 }

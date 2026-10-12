@@ -61,18 +61,19 @@
             // 
             PbIconUserSreach.BackColor = Color.Yellow;
             PbIconUserSreach.Image = (Image)resources.GetObject("PbIconUserSreach.Image");
-            PbIconUserSreach.Location = new Point(552, 12);
+            PbIconUserSreach.Location = new Point(692, 12);
             PbIconUserSreach.Name = "PbIconUserSreach";
             PbIconUserSreach.Size = new Size(53, 50);
             PbIconUserSreach.SizeMode = PictureBoxSizeMode.StretchImage;
             PbIconUserSreach.TabIndex = 3;
             PbIconUserSreach.TabStop = false;
+            PbIconUserSreach.Click += PbIconUserSreach_Click;
             // 
             // PbAddUser
             // 
             PbAddUser.BackColor = Color.Yellow;
             PbAddUser.Image = (Image)resources.GetObject("PbAddUser.Image");
-            PbAddUser.Location = new Point(468, 12);
+            PbAddUser.Location = new Point(546, 12);
             PbAddUser.Name = "PbAddUser";
             PbAddUser.Size = new Size(53, 50);
             PbAddUser.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -92,7 +93,6 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "FormGMS";
             Text = "GMS";
-            Load += FormGMS_Load;
             ((System.ComponentModel.ISupportInitialize)PBPozadina).EndInit();
             ((System.ComponentModel.ISupportInitialize)PbIconUserSreach).EndInit();
             ((System.ComponentModel.ISupportInitialize)PbAddUser).EndInit();

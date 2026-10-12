@@ -17,7 +17,10 @@ namespace Gym_membership_management_system
         {
             InitializeComponent();
             this.StartPosition = FormStartPosition.CenterScreen;
-            PbIconNazad.Cursor = Cursors.Hand;
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
+            this.FormBorderStyle = FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
             CBPaketTreninga.Items.AddRange(TipClanarine);
             CBPaketTreninga.SelectedIndex = 0;
 
@@ -32,7 +35,7 @@ namespace Gym_membership_management_system
         {
             if (string.IsNullOrEmpty(TxtBoxIme.Text) || string.IsNullOrEmpty(TxtBoxPrezime.Text)
                 || string.IsNullOrEmpty(TxtBoxJmbg.Text) || string.IsNullOrEmpty(TxtBoxEmail.Text)
-                || string.IsNullOrEmpty(TxtBoxTelefon.Text) || CBPaketTreninga == null)
+                || string.IsNullOrEmpty(TxtBoxTelefon.Text) )
             {
 
                 MessageBox.Show("Moraju sva polja biti popunjena", "Greska", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -57,22 +60,15 @@ namespace Gym_membership_management_system
                 Email = TxtBoxEmail.Text.Trim(),
                 BrojTelefona = TxtBoxTelefon.Text.Trim(),
                 PaketTreninga = paket,
-                StatusClanarine = StatusClanarine.Placena,
+                StatusClanarine = StatusClanarine.Aktivna,
                 DatumUclanjenja = danas,
                 DatumIstekaClanarine = danas.AddMonths((int)paket)
             };
+            using var context = new TeretanaDbContext();
+            context.Clanovi.Add(clan);
+            context.SaveChanges();
 
-            try
-            {
-                using var db = new TeretanaDbContext();
-            }
-            catch 
-            {
-
-            }
-
-
-
+            MessageBox.Show("Član je uspesno dodat", "Član je dodat", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         
     }

@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormDodajClana));
             LblBar = new Label();
             LblIme = new Label();
@@ -44,7 +45,9 @@
             PbIconNazad = new PictureBox();
             CBPaketTreninga = new ComboBox();
             LblPaketTreninga = new Label();
+            bindingSource1 = new BindingSource(components);
             ((System.ComponentModel.ISupportInitialize)PbIconNazad).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
             SuspendLayout();
             // 
             // LblBar
@@ -213,6 +216,7 @@
             Name = "FormDodajClana";
             Text = "Dodaj člana";
             ((System.ComponentModel.ISupportInitialize)PbIconNazad).EndInit();
+            ((System.ComponentModel.ISupportInitialize)bindingSource1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -234,5 +238,6 @@
         private PictureBox PbIconNazad;
         private ComboBox CBPaketTreninga;
         private Label LblPaketTreninga;
+        private BindingSource bindingSource1;
     }
 }

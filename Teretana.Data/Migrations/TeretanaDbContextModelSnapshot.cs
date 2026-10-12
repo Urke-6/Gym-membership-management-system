@@ -64,7 +64,7 @@ namespace Teretana.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Clan");
+                    b.ToTable("Clanovi");
                 });
 #pragma warning restore 612, 618
         }

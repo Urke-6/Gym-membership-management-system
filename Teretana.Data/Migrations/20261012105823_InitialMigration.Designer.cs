@@ -12,7 +12,7 @@ using Teretana.Data;
 namespace Teretana.Data.Migrations
 {
     [DbContext(typeof(TeretanaDbContext))]
-    [Migration("20261006152730_InitialMigration")]
+    [Migration("20261012105823_InitialMigration")]
     partial class InitialMigration
     {
         /// <inheritdoc />
@@ -67,7 +67,7 @@ namespace Teretana.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Clan");
+                    b.ToTable("Clanovi");
                 });
 #pragma warning restore 612, 618
         }

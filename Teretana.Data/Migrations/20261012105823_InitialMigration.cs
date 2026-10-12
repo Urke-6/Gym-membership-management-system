@@ -12,7 +12,7 @@ namespace Teretana.Data.Migrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Clan",
+                name: "Clanovi",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -29,7 +29,7 @@ namespace Teretana.Data.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Clan", x => x.Id);
+                    table.PrimaryKey("PK_Clanovi", x => x.Id);
                 });
         }
 
@@ -37,7 +37,7 @@ namespace Teretana.Data.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Clan");
+                name: "Clanovi");
         }
     }
 }
