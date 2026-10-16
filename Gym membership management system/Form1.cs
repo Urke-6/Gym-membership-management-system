@@ -8,6 +8,7 @@ namespace Gym_membership_management_system
         {
             InitializeComponent();
             PbAddUser.Cursor = Cursors.Hand;
+            PbIconUserSreach.Cursor = Cursors.Hand;
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
