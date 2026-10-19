@@ -75,6 +75,7 @@
             BtnIzmeniClana.TabIndex = 25;
             BtnIzmeniClana.Text = "Izmeni";
             BtnIzmeniClana.UseVisualStyleBackColor = true;
+            BtnIzmeniClana.Click += BtnIzmeniClana_Click;
             // 
             // BtnObrisi
             // 

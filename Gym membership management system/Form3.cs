@@ -68,12 +68,12 @@ namespace Gym_membership_management_system
 
         private void dgvClanovi_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            
+
         }
 
         private void BtnObrisi_Click(object sender, EventArgs e)
         {
-            if (dgvClanovi.CurrentRow == null) 
+            if (dgvClanovi.CurrentRow == null)
             {
                 MessageBox.Show("Niste izabrali clana! Molimo vas izaberite clana za brisanje", "Greska u brisanju", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -83,7 +83,7 @@ namespace Gym_membership_management_system
 
             var odgovor = MessageBox.Show($"Da li ste sigurni da ocete da izbisete clana {clan.Ime} {clan.Prezime}?", "Potvrda brisanja člana", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
-            if (odgovor != DialogResult.Yes) 
+            if (odgovor != DialogResult.Yes)
             {
                 return;
             }
@@ -101,15 +101,29 @@ namespace Gym_membership_management_system
                     db.Clanovi.Remove(zaBrisanje);
                     db.SaveChanges();
                 }
-                UcitavanjeClanova(); 
+                UcitavanjeClanova();
                 MessageBox.Show("Član je uspešno obrisan.");
             }
-            catch(Exception ex) 
+            catch (Exception ex)
             {
-                MessageBox.Show($"Greška pri brisanju {ex.Message}","Greška",MessageBoxButtons.OK,MessageBoxIcon.Error);
+                MessageBox.Show($"Greška pri brisanju {ex.Message}", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
 
+        }
+
+        private void BtnIzmeniClana_Click(object sender, EventArgs e)
+        {
+            if (dgvClanovi.CurrentRow == null)
+            {
+                MessageBox.Show("Niste izabrali clana! Molimo vas izaberite clana za izmenu", "Greska u izmeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            var clan = (Clan)dgvClanovi.CurrentRow.DataBoundItem;
+
+            Izmena_Clanova izmena_Clanova = new Izmena_Clanova(clan.Id);
+            izmena_Clanova.Show();
         }
     }
 }
