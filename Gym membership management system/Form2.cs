@@ -5,8 +5,9 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using Teretana.Domain;
 using Teretana.Data;
+using Teretana.Domain;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock;
 
 namespace Gym_membership_management_system
 {
@@ -24,6 +25,11 @@ namespace Gym_membership_management_system
             CBPaketTreninga.Items.AddRange(TipClanarine);
             CBPaketTreninga.SelectedIndex = 0;
 
+            TxtBoxIme.MaxLength = 50;
+            TxtBoxPrezime.MaxLength = 50;
+            TxtBoxJmbg.MaxLength = 13;
+            TxtBoxEmail.MaxLength = 100;
+            TxtBoxTelefon.MaxLength = 20;
         }
         private void PbIconNazad_Click(object sender, EventArgs e)
         {

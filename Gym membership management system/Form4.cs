@@ -22,6 +22,12 @@ namespace Gym_membership_management_system
             this.MaximizeBox = false;
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
+
+            TxtBoxImeIzmena.MaxLength = 50;
+            TxtBoxPrezimeIzmena.MaxLength = 50;
+            TxtBoxJmbgIzmena.MaxLength = 13;
+            TxtBoxEmailIzmena.MaxLength = 100;
+            TxtBoxTelefonIzmena.MaxLength = 20;
         }
 
         private void Izmena_Clanova_Load(object sender, EventArgs e)
