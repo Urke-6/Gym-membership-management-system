@@ -31,7 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormGMS));
             backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
             PBPozadina = new PictureBox();
-            LblBar = new Label();
             PbIconUserSreach = new PictureBox();
             PbAddUser = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)PBPozadina).BeginInit();
@@ -41,21 +40,12 @@
             // 
             // PBPozadina
             // 
-            PBPozadina.Image = (Image)resources.GetObject("PBPozadina.Image");
             PBPozadina.Location = new Point(-1, 59);
             PBPozadina.Name = "PBPozadina";
             PBPozadina.Size = new Size(1328, 601);
             PBPozadina.SizeMode = PictureBoxSizeMode.StretchImage;
             PBPozadina.TabIndex = 0;
             PBPozadina.TabStop = false;
-            // 
-            // LblBar
-            // 
-            LblBar.BackColor = Color.Yellow;
-            LblBar.Location = new Point(-1, 0);
-            LblBar.Name = "LblBar";
-            LblBar.Size = new Size(1328, 69);
-            LblBar.TabIndex = 1;
             // 
             // PbIconUserSreach
             // 
@@ -88,7 +78,6 @@
             ClientSize = new Size(1326, 659);
             Controls.Add(PbAddUser);
             Controls.Add(PbIconUserSreach);
-            Controls.Add(LblBar);
             Controls.Add(PBPozadina);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "FormGMS";
@@ -102,7 +91,6 @@
         #endregion
         private System.ComponentModel.BackgroundWorker backgroundWorker1;
         private PictureBox PBPozadina;
-        private Label LblBar;
         private PictureBox PbIconUserSreach;
         private PictureBox PbAddUser;
     }

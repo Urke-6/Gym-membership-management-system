@@ -14,17 +14,151 @@ namespace Gym_membership_management_system
 {
     public partial class Pregled_Clanova : Form
     {
+        private static readonly Color Zuta = Color.FromArgb(245, 197, 24);
+        private static readonly Color Tekst = Color.FromArgb(26, 26, 26);
+
+        private Panel traka;
+        private TextBox txtPretraga;
+        private List<Clan> _sviClanovi = new();
+
         public Pregled_Clanova()
         {
             InitializeComponent();
-            PbIconNazad.Cursor = Cursors.Hand;
             this.StartPosition = FormStartPosition.CenterScreen;
             this.FormBorderStyle = FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
-            this.FormBorderStyle = FormBorderStyle.FixedSingle;
-            this.MaximizeBox = false;
+            this.Text = "Pregled članova";
+
+            NapraviIzgled();
 
         }
+        private void NapraviIzgled()
+        {
+            this.BackColor = Color.FromArgb(245, 246, 248);
+
+            // žuta traka (novi panel, strelica prelazi u njega)
+            var staraTraka = PbIconNazad.Parent;
+            traka = new Panel { Dock = DockStyle.Top, Height = 64, BackColor = Zuta };
+            this.Controls.Add(traka);
+            traka.SendToBack();
+
+            traka.Controls.Add(PbIconNazad);
+            PbIconNazad.BackColor = Color.Transparent;
+            PbIconNazad.Cursor = Cursors.Hand;
+            PbIconNazad.Location = new Point(20, (64 - PbIconNazad.Height) / 2);
+
+            traka.Controls.Add(new Label
+            {
+                Text = "Pregled članova",
+                Font = new Font("Segoe UI", 16, FontStyle.Bold),
+                ForeColor = Tekst,
+                BackColor = Color.Transparent,
+                AutoSize = true,
+                Location = new Point(80, 16)
+            });
+
+            // stara traka (ako je bila poseban panel) i stari donji panel se sakrivaju
+            if (staraTraka != this && staraTraka.Controls.Count == 0) staraTraka.Visible = false;
+            var stariDonji = BtnObrisi.Parent;
+
+            // pretraga
+            txtPretraga = new TextBox
+            {
+                Font = new Font("Segoe UI", 11),
+                BorderStyle = BorderStyle.FixedSingle,
+                PlaceholderText = "Pretraga po imenu ili prezimenu",
+                Size = new Size(320, 30)
+            };
+            txtPretraga.TextChanged += (s, e) => PrikaziClanove();
+            this.Controls.Add(txtPretraga);
+
+            // dugmad prelaze na formu, gore desno
+            StilizujDugme(BtnIzmeniClana, Color.White, Tekst, true);
+            StilizujDugme(BtnObrisi, Color.FromArgb(179, 38, 30), Color.White, false);
+            this.Controls.Add(BtnIzmeniClana);
+            this.Controls.Add(BtnObrisi);
+            BtnIzmeniClana.Text = "Izmeni";
+            BtnObrisi.Text = "Obriši";
+
+            if (stariDonji != this && stariDonji.Controls.Count == 0) stariDonji.Visible = false;
+
+            // grid
+            this.Controls.Add(dgvClanovi);
+            dgvClanovi.Dock = DockStyle.None;
+            StilizujGrid();
+
+            dgvClanovi.CellFormatting += DgvClanovi_CellFormatting;
+
+            this.Load += (s, e) => Rasporedi();
+            this.Resize += (s, e) => Rasporedi();
+        }
+
+        private void StilizujDugme(Button btn, Color pozadina, Color tekst, bool okvir)
+        {
+            btn.Size = new Size(110, 38);
+            btn.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            btn.FlatStyle = FlatStyle.Flat;
+            btn.BackColor = pozadina;
+            btn.ForeColor = tekst;
+            btn.Cursor = Cursors.Hand;
+            btn.UseVisualStyleBackColor = false;
+            btn.FlatAppearance.BorderSize = okvir ? 1 : 0;
+            if (okvir) btn.FlatAppearance.BorderColor = Color.FromArgb(201, 206, 211);
+        }
+
+        private void StilizujGrid()
+        {
+            var g = dgvClanovi;
+            g.BorderStyle = BorderStyle.None;
+            g.BackgroundColor = Color.White;
+            g.EnableHeadersVisualStyles = false;
+            g.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(40, 44, 48);
+            g.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            g.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+            g.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(40, 44, 48);
+            g.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            g.ColumnHeadersHeight = 42;
+            g.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            g.RowTemplate.Height = 38;
+            g.RowHeadersVisible = false;
+            g.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
+            g.GridColor = Color.FromArgb(230, 232, 235);
+            g.DefaultCellStyle.Font = new Font("Segoe UI", 10);
+            g.DefaultCellStyle.ForeColor = Tekst;
+            g.DefaultCellStyle.SelectionBackColor = Color.FromArgb(255, 241, 184);
+            g.DefaultCellStyle.SelectionForeColor = Tekst;
+            g.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 249, 250);
+            g.AlternatingRowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(255, 241, 184);
+        }
+
+        private void Rasporedi()
+        {
+            const int margina = 32;
+            int y = traka.Height + 20;
+
+            txtPretraga.Location = new Point(margina, y + 4);
+
+            BtnObrisi.Location = new Point(this.ClientSize.Width - margina - BtnObrisi.Width, y);
+            BtnIzmeniClana.Location = new Point(BtnObrisi.Left - 12 - BtnIzmeniClana.Width, y);
+
+            int gridY = y + 38 + 16;
+            dgvClanovi.Location = new Point(margina, gridY);
+            dgvClanovi.Size = new Size(this.ClientSize.Width - 2 * margina,
+                                       this.ClientSize.Height - gridY - margina);
+        }
+
+        private void DgvClanovi_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
+        {
+            if (e.RowIndex < 0 || dgvClanovi.Columns[e.ColumnIndex].Name != "StatusTekst") return;
+
+            bool aktivna = e.Value?.ToString() == "Aktivna";
+            e.CellStyle.ForeColor = aktivna ? Color.FromArgb(20, 83, 45) : Color.FromArgb(122, 23, 18);
+            e.CellStyle.BackColor = aktivna ? Color.FromArgb(221, 243, 227) : Color.FromArgb(251, 224, 222);
+            e.CellStyle.SelectionForeColor = e.CellStyle.ForeColor;
+            e.CellStyle.SelectionBackColor = e.CellStyle.BackColor;
+            e.CellStyle.Font = new Font("Segoe UI", 10, FontStyle.Bold);
+        }
+
 
         private void Pregled_Clanova_Load(object sender, EventArgs e)
         {
@@ -37,10 +171,21 @@ namespace Gym_membership_management_system
         private void UcitavanjeClanova()
         {
             using var db = new TeretanaDbContext();
+            _sviClanovi = db.Clanovi.AsNoTracking().ToList();
+            PrikaziClanove();
 
-            dgvClanovi.DataSource = db.Clanovi
-                .AsNoTracking()
-                .ToList();
+        }
+        private void PrikaziClanove()
+        {
+            string q = txtPretraga?.Text.Trim() ?? "";
+
+            var lista = string.IsNullOrEmpty(q)
+                ? _sviClanovi
+                : _sviClanovi.Where(c =>
+                    c.Ime.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                    c.Prezime.Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
+
+            dgvClanovi.DataSource = lista;
 
             dgvClanovi.ReadOnly = true;
             dgvClanovi.AllowUserToAddRows = false;
@@ -48,18 +193,24 @@ namespace Gym_membership_management_system
             dgvClanovi.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvClanovi.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvClanovi.Columns["Id"].Visible = false;
-            dgvClanovi.Columns["Status_Clanarine"].Visible = false;
+            dgvClanovi.Columns["StatusClanarine"].Visible = false;   
+            dgvClanovi.Columns["Status_Clanarine"].Visible = false;  
+            dgvClanovi.Columns["JeAktivna"].Visible = false;
             dgvClanovi.Columns["Ime"].HeaderText = "Ime";
             dgvClanovi.Columns["Prezime"].HeaderText = "Prezime";
             dgvClanovi.Columns["Jmbg"].HeaderText = "JMBG";
             dgvClanovi.Columns["Email"].HeaderText = "E-mail";
+            dgvClanovi.Columns["Email"].FillWeight = 160;
             dgvClanovi.Columns["BrojTelefona"].HeaderText = "Broj telefona";
             dgvClanovi.Columns["PaketTreninga"].HeaderText = "Paket";
-            dgvClanovi.Columns["StatusClanarine"].HeaderText = "Status";
+            dgvClanovi.Columns["StatusTekst"].HeaderText = "Status";
+            dgvClanovi.Columns["StatusTekst"].DisplayIndex = dgvClanovi.Columns["PaketTreninga"].DisplayIndex + 1;
             dgvClanovi.Columns["DatumUclanjenja"].HeaderText = "Datum učlanjenja";
+            dgvClanovi.Columns["DatumUclanjenja"].DefaultCellStyle.Format = "dd.MM.yyyy.";
             dgvClanovi.Columns["DatumIstekaClanarine"].HeaderText = "Članarina ističe";
-
+            dgvClanovi.Columns["DatumIstekaClanarine"].DefaultCellStyle.Format = "dd.MM.yyyy.";
         }
+
 
         private void PbIconNazad_Click(object sender, EventArgs e)
         {
@@ -123,6 +274,7 @@ namespace Gym_membership_management_system
             var clan = (Clan)dgvClanovi.CurrentRow.DataBoundItem;
 
             Izmena_Clanova izmena_Clanova = new Izmena_Clanova(clan.Id);
+            izmena_Clanova.FormClosed += (s, args) => UcitavanjeClanova();   
             izmena_Clanova.Show();
         }
     }

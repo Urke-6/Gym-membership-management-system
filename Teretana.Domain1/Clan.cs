@@ -30,6 +30,11 @@ namespace Teretana.Domain
             public DateTime DatumIstekaClanarine { get; set; }
         [NotMapped]
         public StatusClanarine Status_Clanarine => DatumIstekaClanarine.Date >= DateTime.Today ? StatusClanarine.Aktivna : StatusClanarine.Istekla;
+        [NotMapped]
+        public bool JeAktivna => DatumIstekaClanarine.Date >= DateTime.Today;
+
+        [NotMapped]
+        public string StatusTekst => JeAktivna ? "Aktivna" : "Istekla";
 
     }
 }

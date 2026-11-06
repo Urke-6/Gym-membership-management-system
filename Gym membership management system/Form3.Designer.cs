@@ -31,7 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Pregled_Clanova));
             dgvClanovi = new DataGridView();
             PbIconNazad = new PictureBox();
-            LblBar = new Label();
             BtnIzmeniClana = new Button();
             BtnObrisi = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvClanovi).BeginInit();
@@ -58,14 +57,6 @@
             PbIconNazad.TabIndex = 24;
             PbIconNazad.TabStop = false;
             PbIconNazad.Click += PbIconNazad_Click;
-            // 
-            // LblBar
-            // 
-            LblBar.BackColor = Color.Yellow;
-            LblBar.Location = new Point(0, -2);
-            LblBar.Name = "LblBar";
-            LblBar.Size = new Size(1328, 69);
-            LblBar.TabIndex = 23;
             // 
             // BtnIzmeniClana
             // 
@@ -95,7 +86,6 @@
             Controls.Add(BtnObrisi);
             Controls.Add(BtnIzmeniClana);
             Controls.Add(PbIconNazad);
-            Controls.Add(LblBar);
             Controls.Add(dgvClanovi);
             Name = "Pregled_Clanova";
             Text = "Form3";
@@ -109,7 +99,6 @@
 
         private DataGridView dgvClanovi;
         private PictureBox PbIconNazad;
-        private Label LblBar;
         private Button BtnIzmeniClana;
         private Button BtnObrisi;
     }
