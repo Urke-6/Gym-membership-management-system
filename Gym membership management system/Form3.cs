@@ -34,9 +34,14 @@ namespace Gym_membership_management_system
         }
         private void NapraviIzgled()
         {
+            StilizujDugme(BtnProduzi, Zuta, Tekst, false);
+            this.Controls.Add(BtnProduzi);
+            BtnProduzi.Text = "Produži";
+
+
             this.BackColor = Color.FromArgb(245, 246, 248);
 
-            // žuta traka (novi panel, strelica prelazi u njega)
+           
             var staraTraka = PbIconNazad.Parent;
             traka = new Panel { Dock = DockStyle.Top, Height = 64, BackColor = Zuta };
             this.Controls.Add(traka);
@@ -57,11 +62,11 @@ namespace Gym_membership_management_system
                 Location = new Point(80, 16)
             });
 
-            // stara traka (ako je bila poseban panel) i stari donji panel se sakrivaju
+           
             if (staraTraka != this && staraTraka.Controls.Count == 0) staraTraka.Visible = false;
             var stariDonji = BtnObrisi.Parent;
 
-            // pretraga
+            
             txtPretraga = new TextBox
             {
                 Font = new Font("Segoe UI", 11),
@@ -72,7 +77,7 @@ namespace Gym_membership_management_system
             txtPretraga.TextChanged += (s, e) => PrikaziClanove();
             this.Controls.Add(txtPretraga);
 
-            // dugmad prelaze na formu, gore desno
+            
             StilizujDugme(BtnIzmeniClana, Color.White, Tekst, true);
             StilizujDugme(BtnObrisi, Color.FromArgb(179, 38, 30), Color.White, false);
             this.Controls.Add(BtnIzmeniClana);
@@ -82,7 +87,7 @@ namespace Gym_membership_management_system
 
             if (stariDonji != this && stariDonji.Controls.Count == 0) stariDonji.Visible = false;
 
-            // grid
+            
             this.Controls.Add(dgvClanovi);
             dgvClanovi.Dock = DockStyle.None;
             StilizujGrid();
@@ -91,6 +96,15 @@ namespace Gym_membership_management_system
 
             this.Load += (s, e) => Rasporedi();
             this.Resize += (s, e) => Rasporedi();
+
+            dgvClanovi.SelectionChanged += (s, e) => OsveziDugmeProduzi();
+        }
+        private void OsveziDugmeProduzi()
+        {
+            if (dgvClanovi.CurrentRow?.DataBoundItem is Clan c)
+                BtnProduzi.Enabled = !c.JeAktivna;
+            else
+                BtnProduzi.Enabled = false;
         }
 
         private void StilizujDugme(Button btn, Color pozadina, Color tekst, bool okvir)
@@ -133,6 +147,7 @@ namespace Gym_membership_management_system
 
         private void Rasporedi()
         {
+
             const int margina = 32;
             int y = traka.Height + 20;
 
@@ -145,6 +160,7 @@ namespace Gym_membership_management_system
             dgvClanovi.Location = new Point(margina, gridY);
             dgvClanovi.Size = new Size(this.ClientSize.Width - 2 * margina,
                                        this.ClientSize.Height - gridY - margina);
+            BtnProduzi.Location = new Point(BtnIzmeniClana.Left - 12 - BtnProduzi.Width, y);
         }
 
         private void DgvClanovi_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -193,8 +209,8 @@ namespace Gym_membership_management_system
             dgvClanovi.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvClanovi.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvClanovi.Columns["Id"].Visible = false;
-            dgvClanovi.Columns["StatusClanarine"].Visible = false;   
-            dgvClanovi.Columns["Status_Clanarine"].Visible = false;  
+            dgvClanovi.Columns["StatusClanarine"].Visible = false;
+            dgvClanovi.Columns["Status_Clanarine"].Visible = false;
             dgvClanovi.Columns["JeAktivna"].Visible = false;
             dgvClanovi.Columns["Ime"].HeaderText = "Ime";
             dgvClanovi.Columns["Prezime"].HeaderText = "Prezime";
@@ -274,8 +290,130 @@ namespace Gym_membership_management_system
             var clan = (Clan)dgvClanovi.CurrentRow.DataBoundItem;
 
             Izmena_Clanova izmena_Clanova = new Izmena_Clanova(clan.Id);
-            izmena_Clanova.FormClosed += (s, args) => UcitavanjeClanova();   
+            izmena_Clanova.FormClosed += (s, args) => UcitavanjeClanova();
             izmena_Clanova.Show();
+        }
+
+        private void BtnProduzi_Click(object sender, EventArgs e)
+        {
+            if (dgvClanovi.CurrentRow == null)
+            {
+                MessageBox.Show("Izaberite člana kome želite da produžite članarinu.",
+                    "Produženje članarine", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            var izabrani = (Clan)dgvClanovi.CurrentRow.DataBoundItem;
+
+            if(izabrani.JeAktivna)
+            {
+                MessageBox.Show(
+                    $"Članarina člana {izabrani.Ime} {izabrani.Prezime} je još aktivna (ističe {izabrani.DatumIstekaClanarine:dd.MM.yyyy.}). " +
+                    "Produženje je moguće tek kad članarina istekne.",
+                    "Članarina je aktivna", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int? meseci = IzaberiPaketZaProduzenje(izabrani);
+            if (meseci == null) return;
+
+            try
+            {
+                using var db = new TeretanaDbContext();
+                var clan = db.Clanovi.Find(izabrani.Id);
+                if (clan == null)
+                {
+                    MessageBox.Show("Član ne postoji u bazi.", "Greška",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                if (clan.DatumIstekaClanarine.Date >= DateTime.Today)
+                {
+                    MessageBox.Show("Članarina je još aktivna, produženje nije moguće.", "Članarina je aktivna",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                clan.DatumIstekaClanarine = DateTime.Today.AddMonths(meseci.Value);
+                clan.PaketTreninga = meseci == 3 ? PaketTreninga.TriMeseca : PaketTreninga.JedanMesec;
+                clan.StatusClanarine = StatusClanarine.Aktivna;
+
+                db.SaveChanges();
+
+                UcitavanjeClanova();
+                MessageBox.Show($"Članarina je produžena do {clan.DatumIstekaClanarine:dd.MM.yyyy.}",
+                    "Uspešno");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Greška pri produženju: {ex.Message}", "Greška",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+        private int? IzaberiPaketZaProduzenje(Clan clan)
+        {
+            using var forma = new Form
+            {
+                Text = "Produženje članarine",
+                StartPosition = FormStartPosition.CenterParent,
+                FormBorderStyle = FormBorderStyle.FixedDialog,
+                MaximizeBox = false,
+                MinimizeBox = false,
+                ClientSize = new Size(340, 190),
+                BackColor = Color.White,
+                Font = new Font("Segoe UI", 10)
+            };
+
+            var lblNaslov = new Label
+            {
+                Text = $"{clan.Ime} {clan.Prezime}",
+                Font = new Font("Segoe UI", 12, FontStyle.Bold),
+                AutoSize = true,
+                Location = new Point(20, 16)
+            };
+
+            var rb1 = new RadioButton
+            {
+                Text = "Jednomesečni paket (1 mesec)",
+                AutoSize = true,
+                Location = new Point(20, 56),
+                Checked = clan.PaketTreninga != PaketTreninga.TriMeseca
+            };
+
+            var rb3 = new RadioButton
+            {
+                Text = "Tromesečni paket (3 meseca)",
+                AutoSize = true,
+                Location = new Point(20, 86),
+                Checked = clan.PaketTreninga == PaketTreninga.TriMeseca
+            };
+
+            var btnOk = new Button
+            {
+                Text = "Produži",
+                DialogResult = DialogResult.OK,
+                Size = new Size(100, 34),
+                Location = new Point(120, 135)
+            };
+            StilizujDugme(btnOk, Zuta, Tekst, false);
+            btnOk.Size = new Size(100, 34);
+
+            var btnOdustani = new Button
+            {
+                Text = "Odustani",
+                DialogResult = DialogResult.Cancel,
+                Size = new Size(100, 34),
+                Location = new Point(228, 135)
+            };
+            StilizujDugme(btnOdustani, Color.White, Tekst, true);
+            btnOdustani.Size = new Size(100, 34);
+
+            forma.Controls.AddRange(new Control[] { lblNaslov, rb1, rb3, btnOk, btnOdustani });
+            forma.AcceptButton = btnOk;
+            forma.CancelButton = btnOdustani;
+
+            if (forma.ShowDialog(this) != DialogResult.OK) return null;
+            return rb3.Checked ? 3 : 1;
         }
     }
 }

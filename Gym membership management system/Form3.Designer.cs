@@ -33,6 +33,7 @@
             PbIconNazad = new PictureBox();
             BtnIzmeniClana = new Button();
             BtnObrisi = new Button();
+            BtnProduzi = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvClanovi).BeginInit();
             ((System.ComponentModel.ISupportInitialize)PbIconNazad).BeginInit();
             SuspendLayout();
@@ -78,11 +79,22 @@
             BtnObrisi.UseVisualStyleBackColor = true;
             BtnObrisi.Click += BtnObrisi_Click;
             // 
+            // BtnProduzi
+            // 
+            BtnProduzi.Location = new Point(855, 37);
+            BtnProduzi.Name = "BtnProduzi";
+            BtnProduzi.Size = new Size(75, 23);
+            BtnProduzi.TabIndex = 27;
+            BtnProduzi.Text = "button1";
+            BtnProduzi.UseVisualStyleBackColor = true;
+            BtnProduzi.Click += BtnProduzi_Click;
+            // 
             // Pregled_Clanova
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1326, 659);
+            Controls.Add(BtnProduzi);
             Controls.Add(BtnObrisi);
             Controls.Add(BtnIzmeniClana);
             Controls.Add(PbIconNazad);
@@ -101,5 +113,6 @@
         private PictureBox PbIconNazad;
         private Button BtnIzmeniClana;
         private Button BtnObrisi;
+        private Button BtnProduzi;
     }
 }
