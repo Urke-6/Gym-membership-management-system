@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Izmena_Clanova));
             LblPaketTreninga = new Label();
             CBPaketTreningaIzmena = new ComboBox();
             BtnIzmenI = new Button();
@@ -42,6 +43,8 @@
             LblPrezime = new Label();
             LblIme = new Label();
             LblBar = new Label();
+            PbIconNazad = new PictureBox();
+            ((System.ComponentModel.ISupportInitialize)PbIconNazad).BeginInit();
             SuspendLayout();
             // 
             // LblPaketTreninga
@@ -174,11 +177,23 @@
             LblBar.Size = new Size(1082, 69);
             LblBar.TabIndex = 38;
             // 
+            // PbIconNazad
+            // 
+            PbIconNazad.BackColor = Color.Yellow;
+            PbIconNazad.Image = (Image)resources.GetObject("PbIconNazad.Image");
+            PbIconNazad.Location = new Point(12, 12);
+            PbIconNazad.Name = "PbIconNazad";
+            PbIconNazad.Size = new Size(53, 50);
+            PbIconNazad.SizeMode = PictureBoxSizeMode.StretchImage;
+            PbIconNazad.TabIndex = 39;
+            PbIconNazad.TabStop = false;
+            // 
             // Izmena_Clanova
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1080, 562);
+            Controls.Add(PbIconNazad);
             Controls.Add(LblBar);
             Controls.Add(LblPaketTreninga);
             Controls.Add(CBPaketTreningaIzmena);
@@ -196,6 +211,7 @@
             Name = "Izmena_Clanova";
             Text = "Izmena clanova";
             Load += Izmena_Clanova_Load;
+            ((System.ComponentModel.ISupportInitialize)PbIconNazad).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -216,5 +232,6 @@
         private Label LblPrezime;
         private Label LblIme;
         private Label LblBar;
+        private PictureBox PbIconNazad;
     }
 }

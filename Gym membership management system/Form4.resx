@@ -117,4 +117,14 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
+  <data name="PbIconNazad.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        DAAACwwBP0AiyAAAAMVJREFUeF7t2jEKwgAQRNHpbYweQPD+kEPYCeIZPIlhWRdk0VZk5z9Io2nmJ1qE
+        SAAAAP/lIOnUP3Sxl3SV9JB07l9OV+Ofr8MqQtz2t7fxdaz9xIn6la/jLunYT56G8YxnPOMZz/jhGM94
+        xjOe8YwfjvGMNxy/fHmMFZ/FI67RdpIuH8ZbXPlgHyBY/wSK9Z9gIQIREhGIkIhAhEQEIiQiECERgQiJ
+        CERIRCBCIoL7i5Kl3wlWr8qWimA5vli/Lg8AAH5jA+/h+5Fcd+NuAAAAAElFTkSuQmCC
+</value>
+  </data>
 </root>
